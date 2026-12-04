@@ -1,6 +1,5 @@
 using RimHUD.Configuration;
 using UnityEngine;
-using Verse;
 
 namespace RimHUD.Interface.Hud.Widgets;
 
@@ -18,7 +17,7 @@ public sealed class MissingWidget : IWidget
     GetMaxHeight = Theme.SmallTextStyle.LineHeight;
   }
 
-  public static MissingWidget Get(string id, HudArgs args) => new(args.DefName.NullOrEmpty() ? $"<{id}>" : $"<{id}[{args.DefName}]>");
+  public static MissingWidget Get(string id, HudArgs args) => new(args.DefName is null or "" ? $"<{id}>" : $"<{id}[{args.DefName}]>");
 
   public bool Draw(Rect rect)
   {

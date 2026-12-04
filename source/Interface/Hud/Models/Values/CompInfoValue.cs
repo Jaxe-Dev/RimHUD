@@ -28,7 +28,7 @@ public sealed class CompInfoValue : ValueModel
 
     if (quests.Length > 0) { return quests.ToString(); }
 
-    var info = (from comp in Active.Pawn.AllComps select comp.CompInspectStringExtra() into text where !text.NullOrEmpty() select text.Replace('\n', ' ')).ToArray();
+    var info = (from comp in Active.Pawn.AllComps select comp.CompInspectStringExtra() into text where text is not (null or "") select text.Replace('\n', ' ')).ToArray();
     return info.Length > 0 ? info.ToCommaList() : null;
   }
 }

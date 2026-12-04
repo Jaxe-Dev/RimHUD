@@ -19,12 +19,7 @@ public static class HudTimings
 
   public static void Remove(BaseLayer layer) => Layers.Remove(layer);
 
-  public static Timing? Update(BaseLayer layer)
-  {
-    if (!Mod.DevMode) { return null; }
-
-    return Layers.TryGetValue(layer, out var timing) ? timing : null;
-  }
+  public static Timing? Update(BaseLayer layer) => !Mod.DevMode ? null : Layers.GetValueOrDefault(layer);
 
   public sealed class Timing
   {

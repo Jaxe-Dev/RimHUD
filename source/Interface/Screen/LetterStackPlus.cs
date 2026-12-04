@@ -18,8 +18,8 @@ public static class LetterStackPlus
   {
     const float letterHeight = 30f;
 
-    var letters = Letters.Value!;
-    var tmpBundledLetters = TmpBundledLetters.Value!;
+    var letters = Letters.Value;
+    var tmpBundledLetters = TmpBundledLetters.Value;
 
     var hudRect = Theme.GetHudBounds().ExpandedBy(GUIPlus.SmallPadding);
     var excess = Math.Max(letters.Count - Mathf.FloorToInt((baseY - Find.Alerts!.AlertsHeight - hudRect.yMax) / (Theme.LetterPadding.Value + letterHeight)), 0);
@@ -38,7 +38,7 @@ public static class LetterStackPlus
     {
       curY -= letterHeight;
 
-      var letter = letters[index]!;
+      var letter = letters[index];
       letter.DrawButtonAt(curY);
       if (isNotRepaint) { letter.CheckForMouseOverTextAt(curY); }
 

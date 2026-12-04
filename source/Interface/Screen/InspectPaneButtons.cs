@@ -120,7 +120,7 @@ public static class InspectPaneButtons
     var stage = pawn.ageTracker?.CurLifeStage?.LabelCap.ToString();
 
     if (stage is not null) { tooltip += $"\n{Lang.Get("Model.Bio.Lifestage", stage)}"; }
-    if (!pawn.genes.Xenotype!.description.NullOrEmpty()) { tooltip += $"\n\n{pawn.genes.Xenotype.description}"; }
+    if (pawn.genes.Xenotype!.description is not (null or "")) { tooltip += $"\n\n{pawn.genes.Xenotype.description}"; }
 
     TooltipHandler.TipRegion(rect, tooltip);
   }

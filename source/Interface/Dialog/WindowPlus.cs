@@ -35,7 +35,7 @@ public abstract class WindowPlus : Window
 
   private Rect DrawTitle(Rect rect)
   {
-    if (Title.NullOrEmpty()) { return rect; }
+    if (Title is null or "") { return rect; }
 
     GUIPlus.SetWrap(false);
 

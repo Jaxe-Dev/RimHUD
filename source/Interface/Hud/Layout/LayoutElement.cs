@@ -23,8 +23,7 @@ public sealed class LayoutElement
 
   private readonly string _id;
 
-  private string? _label;
-  public string Label => _label ??= GetLabel();
+  public string Label => field ??= GetLabel();
 
   public string? LabelAndId => Def is null ? null : $"{Def.defName} [{Def.modContentPack!.Name.Italic().ColorizeByDefMod(Def)}]";
 

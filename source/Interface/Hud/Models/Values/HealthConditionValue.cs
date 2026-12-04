@@ -66,9 +66,9 @@ public sealed class HealthConditionValue : ValueModel
       var bleedText = GetBleedWarning();
       if (bleedText is not null) { return bleedText; }
     }
-    if (untended.Count > 0) { return GetUntendedWarning(untended.ToArray()); }
-    if (threatening.Count > 0) { return GetThreateningWarning(threatening.ToArray()); }
-    if (affected.Count > 0) { return GetAffectedWarning(affected.ToArray()); }
+    if (untended.Count > 0) { return GetUntendedWarning([.. untended]); }
+    if (threatening.Count > 0) { return GetThreateningWarning([.. threatening]); }
+    if (affected.Count > 0) { return GetAffectedWarning([.. affected]); }
 
     return GetIncapacitatedWarning() ?? Active.Pawn.health.summaryHealth?.SummaryHealthPercent switch
     {

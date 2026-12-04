@@ -33,7 +33,7 @@ public sealed class PanelLayer : ContainerLayer<RowLayer>
       }
       rows.Add(new RowLayer(element));
     }
-    Children = rows.ToArray();
+    Children = [.. rows];
   }
 
   public override float Prepare()
@@ -49,7 +49,7 @@ public sealed class PanelLayer : ContainerLayer<RowLayer>
       totalHeight += height;
     }
 
-    _heights = list.ToArray();
+    _heights = [.. list];
     return Args.FillHeight ? -1f : totalHeight + (LayoutLayer.Padding * (Children.Length - 1));
   }
 
@@ -57,7 +57,7 @@ public sealed class PanelLayer : ContainerLayer<RowLayer>
   {
     if (!IsVisible() || _heights is null) { return false; }
 
-    var grid = rect.GetVGrid(LayoutLayer.Padding, _heights.Where(static height => height > 0f).ToArray());
+    var grid = rect.GetVGrid(LayoutLayer.Padding, [.. _heights.Where(static height => height > 0f)]);
     var gridIndex = 1;
 
     for (var i = 0; i < Children.Length; i++)

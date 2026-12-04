@@ -31,7 +31,7 @@ public class VStackLayer : StackLayer
       if (height is not 0f) { totalVisible++; }
     }
 
-    _heights = list.ToArray();
+    _heights = [.. list];
 
     return Args.FillHeight ? -1f : totalFixedHeight + (LayoutLayer.Padding * (totalVisible - 1));
   }

@@ -16,7 +16,7 @@ public static class RimWorld_GeneUIUtility_DrawGenesInfo
 
     for (var i = 0; i < codes.Count; i++)
     {
-      if (codes[i]!.opcode == OpCodes.Ldc_R4 && codes[i]!.operand is float operand && Mathf.Approximately(operand, 165f)) { codes[i] = new CodeInstruction(OpCodes.Call, Reflection.Theme_InspectPaneHeight_Value); }
+      if (codes[i].opcode == OpCodes.Ldc_R4 && codes[i].operand is float operand && Mathf.Approximately(operand, 165f)) { codes[i] = new CodeInstruction(OpCodes.Call, Reflection.Theme_InspectPaneHeight_Value); }
     }
 
     return codes;

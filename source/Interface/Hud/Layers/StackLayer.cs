@@ -9,8 +9,8 @@ public abstract class StackLayer : ContainerLayer<BaseLayer>
 {
   public static readonly LayoutElement[] LayoutElements =
   [
-    new LayoutElement(LayoutElementType.Stack, VStackLayer.Name),
-    new LayoutElement(LayoutElementType.Stack, HStackLayer.Name)
+    new(LayoutElementType.Stack, VStackLayer.Name),
+    new(LayoutElementType.Stack, HStackLayer.Name)
   ];
 
   public override LayoutElementType Type => LayoutElementType.Stack;
@@ -39,7 +39,7 @@ public abstract class StackLayer : ContainerLayer<BaseLayer>
       }
     }
 
-    Children = children.ToArray();
+    Children = [.. children];
   }
 
   public override bool IsVisible() => Children.Length > 0 && IsTarget();

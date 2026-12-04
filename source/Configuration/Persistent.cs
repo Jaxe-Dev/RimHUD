@@ -111,7 +111,7 @@ public static class Persistent
 
       var propertyValue = propertyInfo.GetValue(instance, null);
 
-      if (settings.Label.NullOrEmpty())
+      if (settings.Label is null or "")
       {
         if (settings.Type is null) { return; }
 
@@ -122,9 +122,8 @@ public static class Persistent
 
       var label = settings.Label;
       var category = settings.Category is null ? xml : xml.Element(settings.Category);
-      var element = category?.Element(label);
-
-      if (element is null) { continue; }
+      var element = label is null ? null : category?.Element(label);
+      if (element is null || propertyValue is null) { continue; }
 
       LoadElements(element, propertyValue);
     }
@@ -148,7 +147,7 @@ public static class Persistent
     Presets.Save();
   }
 
-  private static XElement SaveSettings(Type type, string? name)
+  private static XElement SaveSettings(Type type, string name)
   {
     var element = new XElement(name);
     SaveElements(type, element);
@@ -168,16 +167,17 @@ public static class Persistent
       if (attribute is null) { continue; }
 
       var propertyValue = propertyInfo.GetValue(instance, null);
+      if (propertyValue is null) { continue; }
 
-      if (attribute.Label.NullOrEmpty())
+      if (attribute.Label is null or "")
       {
-        if (attribute.Type is not null) { xml.Value = attribute.ConvertToXml(propertyValue); }
-        return;
+        if (attribute.Type is not null) { xml.Value = attribute.ConvertToXml(propertyValue) ?? ""; }
+        continue;
       }
 
       var element = new XElement(attribute.Label);
 
-      if (attribute.Type is not null) { element.Value = attribute.ConvertToXml(propertyValue); }
+      if (attribute.Type is not null) { element.Value = attribute.ConvertToXml(propertyValue) ?? ""; }
       else
       {
         if (propertyValue is BaseSetting setting && setting.IsSaved()) { continue; }
@@ -190,7 +190,7 @@ public static class Persistent
       else
       {
         if (!categories.ContainsKey(attribute.Category)) { categories[attribute.Category] = new XElement(attribute.Category); }
-        categories[attribute.Category]?.Add(element);
+        categories[attribute.Category].Add(element);
       }
     }
 

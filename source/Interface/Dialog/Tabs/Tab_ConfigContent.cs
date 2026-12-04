@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimHUD.Configuration;
@@ -25,10 +26,13 @@ public sealed class Tab_ConfigContent : Tab
   {
     if (!WidgetsPlus.DrawButton(rect, Lang.Get("Interface.Dialog_Config.Tab_Content.Presets.Select"))) { return; }
 
-    var presets = new List<FloatMenuOption> { new(Lang.Get("Interface.Dialog_Config.Tab_Content.Presets.Default").Colorize(Theme.CorePresetColor), static () => LoadDefaultLayout()) };
-    presets.AddRange(Presets.CoreList.OrderBy(static preset => preset.FullLabel).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset))));
-    presets.AddRange(Presets.UserList.OrderBy(static preset => preset.FullLabel).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset))));
-    presets.AddRange(Presets.PackagedList.OrderBy(static preset => preset.FullLabel).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset))));
+    List<FloatMenuOption> presets =
+    [
+      new(Lang.Get("Interface.Dialog_Config.Tab_Content.Presets.Default").Colorize(Theme.CorePresetColor), static () => LoadDefaultLayout()),
+      .. Presets.CoreList.OrderBy(static preset => preset.FullLabel, StringComparer.OrdinalIgnoreCase).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset))),
+      .. Presets.UserList.OrderBy(static preset => preset.FullLabel, StringComparer.OrdinalIgnoreCase).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset))),
+      .. Presets.PackagedList.OrderBy(static preset => preset.FullLabel, StringComparer.OrdinalIgnoreCase).Select(static preset => new FloatMenuOption(preset.FullLabel, () => LoadLayout(preset)))
+    ];
 
     presets.ShowMenu();
   }

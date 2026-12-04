@@ -21,7 +21,7 @@ public sealed class RowLayer : ContainerLayer<WidgetLayer>
 
   private bool _visible;
 
-  public RowLayer(XElement xml) : base(xml) => Children = xml.Elements().Select(WidgetLayer.FromXml).WhereNotNull().ToArray();
+  public RowLayer(XElement xml) : base(xml) => Children = [.. xml.Elements().Select(WidgetLayer.FromXml).WhereNotNull()];
 
   public override float Prepare()
   {
@@ -46,7 +46,7 @@ public sealed class RowLayer : ContainerLayer<WidgetLayer>
   {
     if (!_visible || !IsVisible()) { return false; }
 
-    var grid = rect.GetHGrid(GUIPlus.MediumPadding, Enumerable.Repeat(-1f, Children.Length).ToArray());
+    var grid = rect.GetHGrid(GUIPlus.MediumPadding, [.. Enumerable.Repeat(-1f, Children.Length)]);
 
     var index = 1;
     Children.Where(static child => !(child.Widget!.GetMaxHeight <= 0f)).Where(child => child.Draw(grid[index])).Do(_ => index++);

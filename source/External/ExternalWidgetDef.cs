@@ -50,8 +50,7 @@ public abstract class ExternalWidgetDef : Def
   {
     if (defClass is null)
     {
-      if (!isRequired) { return null; }
-      throw new Report.Exception("Required defClass not found.");
+      return !isRequired ? null : throw new Report.Exception("Required defClass not found.");
     }
 
     var method = AccessTools.Method(defClass, methodName, parameterTypes);
@@ -61,8 +60,7 @@ public abstract class ExternalWidgetDef : Def
     var handler = MethodInvoker.GetHandler(method);
     if (handler is not null) { return new ExternalMethodHandler<T>(handler); }
 
-    if (!isRequired) { return null; }
-    throw new Report.Exception($"Error getting handler for '{methodName}'");
+    return !isRequired ? null : throw new Report.Exception($"Error getting handler for '{methodName}'");
   }
 
   private string GetLogDescription() => $"Widget '{this.GetDefNameOrLabel()}' from mod '{modContentPack?.Name ?? "<unknown>"}'";

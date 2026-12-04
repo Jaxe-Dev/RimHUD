@@ -19,7 +19,7 @@ public static class Report
   public static void Error(string message) => Verse.Log.Error(PrefixMessage(message));
   public static void ErrorOnce(string message) => Verse.Log.ErrorOnce(PrefixMessage(message), message.GetHashCode());
   public static void Alert(string message) => Messages.Message(message, MessageTypeDefOf.TaskCompletion, false);
-  private static string? PrefixMessage(string message) => message.NullOrEmpty() ? null : $"[{Mod.Name} v{Mod.Version}] {message}";
+  private static string? PrefixMessage(string message) => message is null or "" ? null : $"[{Mod.Name} v{Mod.Version}] {message}";
 
   public static void HandleError(System.Exception exception)
   {

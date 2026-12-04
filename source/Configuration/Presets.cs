@@ -34,8 +34,8 @@ public static class Presets
   {
     var packaged = GetPackagedList().ToLookup(static preset => preset.IsCore);
 
-    CoreList = packaged[true].ToArray();
-    PackagedList = packaged[false].ToArray();
+    CoreList = [.. packaged[true]];
+    PackagedList = [.. packaged[false]];
 
     UserList = GetUserList();
   }
@@ -142,7 +142,7 @@ public static class Presets
   {
     var list = new List<LayoutPreset>();
 
-    foreach (var mod in LoadedModManager.RunningMods.OrderBy(static mod => mod == Mod.ContentPack).ThenBy(static mod => mod.Name))
+    foreach (var mod in LoadedModManager.RunningMods.OrderBy(static mod => mod == Mod.ContentPack).ThenBy(static mod => mod.Name, StringComparer.OrdinalIgnoreCase))
     {
       var directory = new DirectoryInfo(Path.Combine(mod.RootDir, mod == Mod.ContentPack ? DirectoryName : ModDirectoryName));
       if (!directory.Exists) { continue; }
@@ -150,7 +150,7 @@ public static class Presets
       list.AddRange(directory.GetFiles($"*{Extension}").Select(file => LayoutPreset.FromFile(file, mod)).WhereNotNull());
     }
 
-    return list.ToArray();
+    return [.. list];
   }
 
   private static IEnumerable<LayoutPreset> GetUserList()

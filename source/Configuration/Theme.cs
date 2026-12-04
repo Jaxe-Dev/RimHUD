@@ -35,7 +35,7 @@ public static class Theme
   public static readonly Color ButtonSelectedColor = new(0.5f, 1f, 0.5f);
   public static readonly Color ItemSelectedColor = new(0.25f, 0.4f, 0.1f);
 
-  public static IEnumerable<BaseSetting> Settings => _settings ??= typeof(Theme).GetProperties().Where(static property => property.TryGetAttribute<SettingAttribute>() is not null).Select(static property => property.GetValue(null, null) as BaseSetting).WhereNotNull().ToArray();
+  public static IEnumerable<BaseSetting> Settings => _settings ??= [.. typeof(Theme).GetProperties().Where(static property => property.TryGetAttribute<SettingAttribute>() is not null).Select(static property => property.GetValue(null, null) as BaseSetting).WhereNotNull()];
   public static GUIStyle BaseGUIStyle => new(Text.CurFontStyle) { fontSize = DefaultBaseFontSize, alignment = TextAnchor.MiddleLeft, wordWrap = false, padding = new RectOffset(0, 0, 0, 0) };
   public static GUIStyle TinyUITextStyle => new(Text.CurFontStyle) { fontSize = DefaultBaseFontSize - 2, alignment = TextAnchor.MiddleLeft, wordWrap = false, padding = new RectOffset(0, 0, 0, 0) };
 

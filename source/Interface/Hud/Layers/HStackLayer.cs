@@ -26,7 +26,7 @@ public sealed class HStackLayer : StackLayer
   {
     if (!IsVisible()) { return false; }
 
-    var grid = rect.GetHGrid(LayoutLayer.Padding, Enumerable.Repeat(-1f, Children.Length).ToArray());
+    var grid = rect.GetHGrid(LayoutLayer.Padding, [.. Enumerable.Repeat(-1f, Children.Length)]);
     var index = 1;
 
     foreach (var container in Children)

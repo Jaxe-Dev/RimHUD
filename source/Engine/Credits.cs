@@ -26,7 +26,7 @@ public static class Credits
       var xml = XDocument.Load(file.FullName).Root;
       if (xml?.IsEmpty ?? true) { throw new Report.Exception("Unable to load credits."); }
 
-      _groups = xml.Elements("Group").Select(Group.FromXml).WhereNotNull().ToArray();
+      _groups = [.. xml.Elements("Group").Select(Group.FromXml).WhereNotNull()];
     }
     catch
     {
@@ -142,7 +142,7 @@ public static class Credits
 
       var entries = xml.Elements("Entry").Select(entry => Entry.FromXml(entry, format)).WhereNotNull();
 
-      return new Group($"[ {label.ColorizeHex(color)} ]".Bold(), special, entries.ToArray());
+      return new Group($"[ {label.ColorizeHex(color)} ]".Bold(), special, [.. entries]);
     }
   }
 }

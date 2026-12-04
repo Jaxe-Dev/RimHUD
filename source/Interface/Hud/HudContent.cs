@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimHUD.Access;
@@ -120,19 +121,19 @@ public static class HudContent
   private static readonly Dictionary<string, HudWidget> Widgets = CommonWidgets.Concat(BarWidgets).Concat(ValueWidgets).Concat(DefWidgets).Concat(ExternalWidgets).ToDictionary(static entry => entry.Id, static entry => entry);
   private static readonly Dictionary<string, HudWidget> WidgetsRequiringDef = DefWidgets.Concat(ExternalWidgets).ToDictionary(static entry => entry.Id, static entry => entry);
 
-  public static readonly LayoutElement[] CommonElements = BuildElements(CommonWidgets).OrderBy(static entry => entry.Label).ToArray();
-  public static readonly LayoutElement[] BarElements = BuildElements(BarWidgets).Concat(BuildElements<NeedDef>(NeedDefType)).OrderBy(static entry => entry.Label).ToArray();
-  public static readonly LayoutElement[] SkillAndTrainableElements = BuildElements(ValueWidgets).Concat(BuildElements<SkillDef>(SkillDefType).OrderBy(static entry => entry.Label)).Concat(BuildElements<TrainableDef>(TrainableDefType).OrderBy(static entry => entry.Label)).ToArray();
-  public static readonly LayoutElement[] StatElements = BuildElements<StatDef>(StatDefType).OrderBy(static entry => entry.Label).ToArray();
-  public static readonly LayoutElement[] RecordElements = BuildElements<RecordDef>(RecordDefType).OrderBy(static entry => entry.Label).ToArray();
+  public static readonly LayoutElement[] CommonElements = [.. BuildElements(CommonWidgets).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)];
+  public static readonly LayoutElement[] BarElements = [.. BuildElements(BarWidgets).Concat(BuildElements<NeedDef>(NeedDefType)).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)];
+  public static readonly LayoutElement[] SkillAndTrainableElements = [.. BuildElements(ValueWidgets).Concat(BuildElements<SkillDef>(SkillDefType).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)).Concat(BuildElements<TrainableDef>(TrainableDefType).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase))];
+  public static readonly LayoutElement[] StatElements = [.. BuildElements<StatDef>(StatDefType).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)];
+  public static readonly LayoutElement[] RecordElements = [.. BuildElements<RecordDef>(RecordDefType).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)];
 
-  public static readonly LayoutElement[] ExternalElements = BuildExternalElements<CustomWidgetDef>(ExternalWidgetType).Concat(BuildExternalElements<CustomValueDef>(ExternalValueType)).Concat(BuildExternalElements<CustomBarDef>(ExternalBarType)).Concat(BuildExternalElements<CustomNeedDef>(ExternalNeedType)).OrderBy(static entry => entry.Label).ToArray();
+  public static readonly LayoutElement[] ExternalElements = [.. BuildExternalElements<CustomWidgetDef>(ExternalWidgetType).Concat(BuildExternalElements<CustomValueDef>(ExternalValueType)).Concat(BuildExternalElements<CustomBarDef>(ExternalBarType)).Concat(BuildExternalElements<CustomNeedDef>(ExternalNeedType)).OrderBy(static entry => entry.Label, StringComparer.OrdinalIgnoreCase)];
 
-  public static bool IsValidId(string id, string? defName) => Widgets.TryGetValue(id, out var widget) && widget!.DefNameIsValid(defName);
+  public static bool IsValidId(string id, string? defName) => Widgets.TryGetValue(id, out var widget) && widget.DefNameIsValid(defName);
   public static bool IsDefType(string id) => WidgetsRequiringDef.ContainsKey(id);
   public static bool IsExternalType(string id) => id is ExternalWidgetType or ExternalValueType or ExternalBarType or ExternalNeedType;
 
-  public static IWidget GetWidget(string id, HudArgs args) => Widgets.TryGetValue(id, out var widget) && widget!.DefNameIsValid(args.DefName) ? widget.Build(args) : MissingWidget.Get(id, args);
+  public static IWidget GetWidget(string id, HudArgs args) => Widgets.TryGetValue(id, out var widget) && widget.DefNameIsValid(args.DefName) ? widget.Build(args) : MissingWidget.Get(id, args);
   public static Def? GetWidgetDef(string id) => Widgets.GetValueOrDefault(id)?.Def;
 
   private static IEnumerable<LayoutElement> BuildElements(IEnumerable<HudWidget> widgets) => widgets.Select(static widget => widget.LayoutElement);

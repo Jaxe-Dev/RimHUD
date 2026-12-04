@@ -42,11 +42,6 @@ public static class TextExtensions
     return string.Join(separator, text.Split('\n', StringSplitOptions.RemoveEmptyEntries));
   }
 
-  public static void AppendLineIfNotEmpty(this StringBuilder self, string? text)
-  {
-    if (!text.NullOrWhitespace()) { self.AppendLine(text); }
-  }
-
   public static void AppendValue(this StringBuilder self, string? label, string? value)
   {
     if (!label.NullOrWhitespace() && !value.NullOrWhitespace()) { self.AppendLine(label.WithTipValue(value)); }

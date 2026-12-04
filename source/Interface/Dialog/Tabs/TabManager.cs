@@ -21,7 +21,7 @@ public sealed class TabManager
   {
     _tabWidth = tabWidth;
     _tabHeight = tabHeight;
-    _tabs = tabs.WhereNotNull().ToArray();
+    _tabs = [.. tabs.WhereNotNull()];
 
     _selected = Credits.Exists ? _tabs.Last() : _tabs.First();
   }
@@ -38,7 +38,7 @@ public sealed class TabManager
     if (_tabs.Length is 0) { return; }
 
     var vGrid = rect.GetVGrid(TabPadding, _tabHeight, -1f);
-    var hGrid = vGrid[1].GetHGrid(TabPadding, Enumerable.Repeat(_tabWidth, _tabs.Length).ToArray());
+    var hGrid = vGrid[1].GetHGrid(TabPadding, [.. Enumerable.Repeat(_tabWidth, _tabs.Length)]);
 
     for (var index = 0; index < _tabs.Length; index++)
     {

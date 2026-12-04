@@ -29,7 +29,7 @@ public static class InspectPaneLog
       if (_log is null || _lastBattleTick != pawn.records!.LastBattleTick || _lastPlayTick != Find.PlayLog!.LastTick || _pawn != pawn)
       {
         ClearCache();
-        _log = ITab_Pawn_Log_Utility.GenerateLogLinesFor(pawn, true, true, true, LogLinesMax).ToList();
+        _log = [.. ITab_Pawn_Log_Utility.GenerateLogLinesFor(pawn, true, true, true, LogLinesMax)!];
         _lastPlayTick = Find.PlayLog!.LastTick;
         _lastBattleTick = pawn.records!.LastBattleTick;
         _pawn = pawn;

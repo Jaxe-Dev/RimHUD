@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using LudeonTK;
 using UnityEngine;
 using Verse;
@@ -65,7 +64,7 @@ public static class GUIExtensions
   public static Rect GetCenteredRect(this Vector2 self, float width, float height) => new(self.x - width.Half(), self.y - height.Half(), width, height);
   public static float GetCenteredY(this Rect self, float height) => self.y + (self.height - height).Half();
 
-  public static void ShowMenu(this IEnumerable<FloatMenuOption> self) => Find.WindowStack!.Add(new FloatMenu(self.ToList()));
+  public static void ShowMenu(this IEnumerable<FloatMenuOption> self) => Find.WindowStack!.Add(new FloatMenu([.. self]));
 
   public static Rect ToGUIRect(this Rect self) => new() { min = GUIUtility.ScreenToGUIPoint(self.min * Prefs.UIScale), max = GUIUtility.ScreenToGUIPoint(self.max * Prefs.UIScale) };
   public static Rect ToScreenRect(this Rect self) => UI.GUIToScreenRect(self);

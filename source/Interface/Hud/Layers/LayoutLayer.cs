@@ -105,10 +105,8 @@ public sealed class LayoutLayer : VStackLayer
     if (stream is null) { throw new Report.Exception($"Cannot find embedded layout '{id}'."); }
 
     using var reader = XmlReader.Create(stream);
-    var layout = FromXml(XDocument.Load(reader).Root);
-    if (layout is null) { throw new Report.Exception($"Error reading embedded layout '{id}'."); }
-
-    return layout;
+    var doc = XDocument.Load(reader);
+    return doc.Root is null ? throw new Report.Exception($"Error reading embedded layout '{id}'.") : FromXml(doc.Root);
   }
 
   public static void ResetToDefault()
