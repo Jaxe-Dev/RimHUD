@@ -222,7 +222,11 @@ public static class Persistent
     LayoutLayer.ResetToDefault();
   }
 
-  public static void OpenConfigFolder() => Process.Start(ConfigDirectory.FullName);
+  public static void OpenConfigFolder()
+  {
+    ConfigDirectory.Create();
+    Process.Start(new ProcessStartInfo(ConfigDirectory.FullName) { UseShellExecute = true });
+  }
 
   public static void ReportIfReset()
   {
